@@ -63,9 +63,9 @@ The deployment script installs the site dependencies, creates the static export 
    - Build command: `npm run build`
    - Build output directory: `out`
    - Node.js version: `20` or newer
-4. Add `NEXT_PUBLIC_SITE_URL` as an environment variable after the custom domain is known, for example:
-   `https://www.example.org`
-5. Deploy. Cloudflare provides a free `*.pages.dev` URL immediately. A custom domain can be connected from the project's **Custom domains** page.
+4. Deploy. The site's canonical URL, sitemap and robots sitemap reference use
+   `https://www.sanatansewatrust.org`. Connect that domain from the project's
+   **Custom domains** page so it matches the published SEO metadata.
 
 ### Direct upload
 
@@ -79,4 +79,5 @@ The first run asks you to authenticate and choose or create a Cloudflare Pages p
 
 The biography, education, teaching affiliations, services, honours, international programme locations and contact details are adapted from the supplied PDF. The temple hero image is an original generated visual. The image gallery uses photos found on the first page of the supplied PDF.
 
-Before publishing, confirm the preferred official website name/domain and verify all phone numbers, email and social profile URLs. Set `NEXT_PUBLIC_SITE_URL` to the final domain when it is confirmed; the current fallback is `https://shreeharikripasanatanseva.org`.
+Before publishing, verify all phone numbers, email and social profile URLs. The
+canonical site domain is configured as `https://www.sanatansewatrust.org`.

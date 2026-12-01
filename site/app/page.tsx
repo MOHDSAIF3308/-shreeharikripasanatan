@@ -228,6 +228,12 @@ const galleryImages = [
   "/images/dharmik-yatra.webp",
   "/images/samaroh.webp",
 ];
+const galleryAltTexts = [
+  "कथा एवं भक्ति-सेवा का दृश्य | A scene from Katha and devotional service",
+  "बाल संस्कार एवं सांस्कृतिक आयोजन | Cultural programme for young learners",
+  "धार्मिक यात्रा एवं उत्सव | Religious pilgrimage and celebration",
+  "सामूहिक आध्यात्मिक आयोजन | Community spiritual gathering",
+];
 
 export default function Home() {
   const [language, setLanguage] = useState<Language>("hi");
@@ -275,7 +281,7 @@ export default function Home() {
       <header className="site-header">
         <div className="container header-inner">
           <a className="brand" href="#home" aria-label={t.brand}>
-            <span className="brand-logo"><Image src="/images/trust-emblem.png" alt="" width={49} height={49} /></span>
+            <span className="brand-logo"><Image src="/images/trust-emblem.png" alt="श्री हरि कृपा सनातन सेवा ट्रस्ट का प्रतीक चिह्न | Emblem of Shree Hari Kripa Sanatan Seva Trust" width={49} height={49} /></span>
             <span className="brand-copy"><strong>{t.brand}</strong><small>{t.brandSub}</small></span>
           </a>
           <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
@@ -316,7 +322,7 @@ export default function Home() {
             <div className="portrait-aura" />
             <div className="portrait-frame">
               <div className="portrait-image">
-                <Image src="/images/acharya-portrait.webp" alt="आचार्य डॉ. इन्दु प्रकाश जी महाराज" fill priority sizes="(max-width: 760px) 75vw, 430px" />
+                <Image src="/images/acharya-portrait.webp" alt="आचार्य डॉ. इन्दु प्रकाश जी महाराज का चित्र | Portrait of Acharya Dr. Indu Prakash Ji Maharaj" fill priority sizes="(max-width: 760px) 75vw, 430px" />
               </div>
               <div className="portrait-caption">
                 <span className="caption-ornament">❧</span>
@@ -338,7 +344,7 @@ export default function Home() {
         <div className="container intro-grid">
           <div className="intro-visual">
             <div className="intro-image-frame">
-              <Image src="/images/acharya-portrait.webp" alt="Acharya Dr. Indu Prakash Ji Maharaj" fill sizes="(max-width: 760px) 80vw, 420px" />
+              <Image src="/images/acharya-portrait.webp" alt="आचार्य डॉ. इन्दु प्रकाश जी महाराज का चित्र | Portrait of Acharya Dr. Indu Prakash Ji Maharaj" fill sizes="(max-width: 760px) 80vw, 420px" />
             </div>
             <div className="intro-seal"><span>ॐ</span><small>{language === "hi" ? "ज्ञान • भक्ति • सेवा" : "WISDOM • DEVOTION • SERVICE"}</small></div>
             <div className="intro-vertical-note">{language === "hi" ? "आत्मनो मोक्षार्थं जगद्धिताय च" : "For self-realisation and the welfare of all"}</div>
@@ -446,7 +452,7 @@ export default function Home() {
           <div className="gallery-grid">
             {galleryImages.map((src, index) => (
               <button className={`gallery-item gallery-item-${index + 1}`} key={src} onClick={() => setSelectedImage(index)} aria-label={`${t.galleryCaptions[index]} — ${t.close}`}>
-                <Image src={src} alt={t.galleryCaptions[index]} fill sizes="(max-width: 760px) 90vw, 540px" />
+                <Image src={src} alt={galleryAltTexts[index]} fill sizes="(max-width: 760px) 90vw, 540px" />
                 <span className="gallery-caption">{t.galleryCaptions[index]}<ArrowUpRight size={17} /></span>
               </button>
             ))}
@@ -495,7 +501,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="container footer-main">
-          <a className="brand footer-brand" href="#home"><span className="brand-logo"><Image src="/images/trust-emblem.png" alt="" width={49} height={49} /></span><span className="brand-copy"><strong>{t.brand}</strong><small>{t.brandSub}</small></span></a>
+          <a className="brand footer-brand" href="#home"><span className="brand-logo"><Image src="/images/trust-emblem.png" alt="श्री हरि कृपा सनातन सेवा ट्रस्ट का प्रतीक चिह्न | Emblem of Shree Hari Kripa Sanatan Seva Trust" width={49} height={49} /></span><span className="brand-copy"><strong>{t.brand}</strong><small>{t.brandSub}</small></span></a>
           <div className="footer-motto">{t.footerLine}</div>
           <div className="footer-social"><a href={youtube} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube size={19} /></a><a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Globe2 size={19} /></a><a href={`https://wa.me/91${phonePrimary}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={19} /></a><a href={`mailto:${email}`} aria-label="Email"><Mail size={18} /></a></div>
         </div>
@@ -507,7 +513,7 @@ export default function Home() {
       {selectedImage !== null && <div className="lightbox" role="dialog" aria-modal="true" aria-label={t.galleryCaptions[selectedImage]} onClick={() => setSelectedImage(null)}>
         <button className="lightbox-close" onClick={() => setSelectedImage(null)} aria-label={t.close}><X size={25} /></button>
         <div className="lightbox-image" onClick={(e) => e.stopPropagation()}>
-          <Image src={galleryImages[selectedImage]} alt={t.galleryCaptions[selectedImage]} fill sizes="90vw" />
+          <Image src={galleryImages[selectedImage]} alt={galleryAltTexts[selectedImage]} fill sizes="90vw" />
           <p>{t.galleryCaptions[selectedImage]}</p>
         </div>
       </div>}

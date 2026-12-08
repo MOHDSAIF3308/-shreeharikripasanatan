@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = "https://www.sanatansewatrust.org";
+const siteUrl = "https://www.shriharikripasanatansewa.org";
 const trustName = "श्री हरि कृपा सनातन सेवा ट्रस्ट";
 const acharyaName = "आचार्य डॉ. इन्दु प्रकाश जी महाराज";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${trustName} | धर्म, भक्ति और सेवा`,
+  title: `${trustName} | वाराणसी`,
   description:
-    "श्री हरि कृपा सनातन सेवा ट्रस्ट — धर्म, भक्ति, ज्ञान, योग एवं सनातन संस्कृति की सेवा में समर्पित।",
+    "वाराणसी स्थित श्री हरि कृपा सनातन सेवा ट्रस्ट — कथा, वैदिक यज्ञ, योग-साधना, शिक्षा, संस्कार और मानव-सेवा से जुड़े प्रयास।",
   applicationName: trustName,
   keywords: [
     "श्री हरि कृपा सनातन सेवा ट्रस्ट",
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     "वैदिक यज्ञ",
     "योग-साधना",
     "सनातन सेवा",
+    "श्री हरि कृपा सनातन सेवा ट्रस्ट वाराणसी",
+    "आचार्य डॉ. इन्दु प्रकाश जी महाराज",
   ],
   alternates: { canonical: siteUrl },
   openGraph: {
@@ -55,12 +57,18 @@ const structuredData = {
       name: trustName,
       alternateName: "Shree Hari Kripa Sanatan Seva Trust",
       url: siteUrl,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "वाराणसी",
+        addressRegion: "उत्तर प्रदेश",
+        addressCountry: "IN",
+      },
       logo: {
         "@type": "ImageObject",
         url: `${siteUrl}/images/trust-emblem.png`,
       },
       description:
-        "धर्म, भक्ति, ज्ञान, योग एवं सनातन संस्कृति की सेवा में समर्पित।",
+        "वाराणसी स्थित ट्रस्ट, जो कथा, वैदिक यज्ञ, योग-साधना, शिक्षा, संस्कार और मानव-सेवा से जुड़े प्रयासों को प्रोत्साहित करता है।",
       knowsAbout: ["सनातन संस्कृति", "श्रीमद्भागवत कथा", "वैदिक यज्ञ", "योग-साधना"],
     },
     {

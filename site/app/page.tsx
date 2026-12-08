@@ -355,6 +355,10 @@ export default function Home() {
             <p className="lead-paragraph">{t.aboutLead}</p>
             <p className="body-paragraph">{t.aboutBody}</p>
             <a className="text-link" href="#journey">{t.aboutLink}<ArrowRight size={17} /></a>
+            <a className="text-link" href="/trust">
+              {language === "hi" ? "ट्रस्ट के उद्देश्य एवं सेवाएँ पढ़ें" : "Read the Trust’s aims and services"}
+              <ArrowRight size={17} />
+            </a>
             <div className="about-note"><Flower2 size={22} /><p>{t.aboutNote}</p></div>
           </div>
         </div>

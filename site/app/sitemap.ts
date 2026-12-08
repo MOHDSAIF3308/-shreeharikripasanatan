@@ -5,10 +5,16 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://www.sanatansewatrust.org",
+      url: "https://www.shriharikripasanatansewa.org",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: "https://www.shriharikripasanatansewa.org/trust",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
   ];
 }
